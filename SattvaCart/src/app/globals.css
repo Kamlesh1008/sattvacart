@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sattva-50: #faf7f2;
+  --color-sattva-100: #f3ede0;
+  --color-sattva-200: #e6d9bf;
+  --color-sattva-300: #d5bf96;
+  --color-sattva-400: #c5a36e;
+  --color-sattva-500: #b8894f;
+  --color-sattva-600: #a67344;
+  --color-sattva-700: #8a5b3a;
+  --color-sattva-800: #724b34;
+  --color-sattva-900: #5f3f2e;
+
+  --color-leaf-50: #f0fdf0;
+  --color-leaf-100: #dcfcdc;
+  --color-leaf-200: #bbf7bb;
+  --color-leaf-300: #86ef86;
+  --color-leaf-400: #4ade4a;
+  --color-leaf-500: #22c522;
+  --color-leaf-600: #16a316;
+  --color-leaf-700: #158015;
+  --color-leaf-800: #166516;
+  --color-leaf-900: #145314;
+
+  --color-earth-50: #fdf8f1;
+  --color-earth-100: #f5e6cc;
+  --color-earth-200: #ebd1a3;
+  --color-earth-300: #ddb574;
+  --color-earth-400: #d19a4e;
+  --color-earth-500: #c47f33;
+  --color-earth-600: #a5642a;
+  --color-earth-700: #854c25;
+  --color-earth-800: #6d3e24;
+  --color-earth-900: #5b3521;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: #2d2d2d;
+    background-color: var(--color-sattva-50);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-leaf-700 text-white px-6 py-3 rounded-full font-semibold 
+           hover:bg-leaf-800 transition-all duration-300 shadow-md hover:shadow-lg
+           active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-leaf-700 text-leaf-700 px-6 py-3 rounded-full font-semibold
+           hover:bg-leaf-700 hover:text-white transition-all duration-300
+           active:scale-95;
+  }
+
+  .card-organic {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300
+           overflow-hidden border border-sattva-100;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+  }
+
+  .badge-organic {
+    @apply bg-leaf-100 text-leaf-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide;
+  }
+}
